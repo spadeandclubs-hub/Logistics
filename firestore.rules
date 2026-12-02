@@ -1,0 +1,68 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && request.auth.token.email.lower().matches('^[^@]+@gmail\\.com$');
+    }
+
+    function isWorkspaceDoc(data) {
+      return ('workspaceId' in data) && data.workspaceId is string && data.workspaceId == 'nti-logistics-main';
+    }
+
+    // Connection test helper document
+    match /test/{docId} {
+      allow get: if isSignedIn() && docId == 'connection';
+    }
+
+    // Admin UID directory
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isSignedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    // Team Members Directory (unrestricted data entry for signed-in users)
+    match /teamMembers/{memberId} {
+      allow get: if isValidId(memberId) && isSignedIn();
+      allow list: if isSignedIn() && isWorkspaceDoc(resource.data);
+      allow create, update: if isValidId(memberId) && isSignedIn() && isWorkspaceDoc(request.resource.data);
+      allow delete: if isValidId(memberId) && isSignedIn();
+    }
+
+    // Company Directory Database (unrestricted data entry for signed-in users)
+    match /companies/{companyId} {
+      allow get: if isValidId(companyId) && isSignedIn();
+      allow list: if isSignedIn() && isWorkspaceDoc(resource.data);
+      allow create, update: if isValidId(companyId) && isSignedIn() && isWorkspaceDoc(request.resource.data);
+      allow delete: if isValidId(companyId) && isSignedIn();
+    }
+
+    // Scheduled Delivery Routes (unrestricted data entry, resolve, endorse, collection, uploads for signed-in users)
+    match /deliveryRoutes/{routeId} {
+      allow get: if isValidId(routeId) && isSignedIn();
+      allow list: if isSignedIn() && isWorkspaceDoc(resource.data);
+      allow create, update: if isValidId(routeId) && isSignedIn() && isWorkspaceDoc(request.resource.data);
+      allow delete: if isValidId(routeId) && isSignedIn();
+    }
+
+    // Route Media (up to 100 delivery photos & 100 uploaded documents per route)
+    match /routeMedia/{mediaId} {
+      allow get: if isValidId(mediaId) && isSignedIn();
+      allow list: if isSignedIn() && isWorkspaceDoc(resource.data);
+      allow create, update: if isValidId(mediaId) && isSignedIn() && isWorkspaceDoc(request.resource.data);
+      allow delete: if isValidId(mediaId) && isSignedIn();
+    }
+  }
+}

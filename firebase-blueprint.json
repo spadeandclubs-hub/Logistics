@@ -1,0 +1,578 @@
+{
+  "entities": {
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "NTI Logistics personnel profile including position, contact info, assigned vehicle, and credential photo references.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique team member identifier."
+        },
+        "workspaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Shared workspace scope identifier."
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Full name of the logistics team member."
+        },
+        "position": {
+          "type": "string",
+          "enum": [
+            "Driver",
+            "Del. Staff",
+            "Hybrid",
+            "Team Leader",
+            "Supervisor",
+            "Messenger/Collector"
+          ],
+          "maxLength": 64,
+          "description": "Operational role position."
+        },
+        "contactNumber": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Contact phone number."
+        },
+        "photoRef": {
+          "type": "string",
+          "maxLength": 350000,
+          "description": "Compressed image data URL or reference for personnel photo."
+        },
+        "companyId": {
+          "type": "string",
+          "maxLength": 350000,
+          "description": "Compressed image data URL or reference for company ID badge (front)."
+        },
+        "companyIdBack": {
+          "type": "string",
+          "maxLength": 350000,
+          "description": "Compressed image data URL or reference for company ID badge (back)."
+        },
+        "validGovId": {
+          "type": "string",
+          "maxLength": 350000,
+          "description": "Compressed image data URL or reference for valid government ID (front)."
+        },
+        "validGovIdBack": {
+          "type": "string",
+          "maxLength": 350000,
+          "description": "Compressed image data URL or reference for valid government ID (back)."
+        },
+        "govIdType": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Government ID category."
+        },
+        "vehicleAssigned": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Assigned vehicle and plate number."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Operational notes."
+        },
+        "registeredUserId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Linked registered user account ID."
+        },
+        "username": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Registered login username for the personnel account."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Email address used for syncing personnel data and assigned routes in the app."
+        },
+        "createdAt": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Record creation date/timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Last client update timestamp."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "UID of the last user who modified the record."
+        }
+      },
+      "required": [
+        "id",
+        "workspaceId",
+        "fullName",
+        "position",
+        "contactNumber",
+        "photoRef",
+        "companyId",
+        "validGovId",
+        "createdAt",
+        "updatedByUid"
+      ]
+    },
+    "DeliveryRoute": {
+      "title": "DeliveryRoute",
+      "description": "Scheduled delivery, pull-out/pick-up, collection, or countering route manifest record synced across desktop, tablet, and mobile.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique delivery route identifier."
+        },
+        "workspaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Shared workspace scope identifier."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Delivery",
+            "Pull-out/Pick-up",
+            "Countering",
+            "Collection",
+            "Del. c/o 3rd Party",
+            "Pick-up c/o Sales/NTI Employee",
+            "Pick-up c/o Client"
+          ],
+          "maxLength": 64
+        },
+        "deliveryVehicle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "assignedDriverId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "assignedDriverName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "assignedStaffId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "assignedStaffName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "companyName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "purposeItemDescription": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "docType": {
+          "type": "string",
+          "enum": ["DR", "SI", "CR", "RR", "RC", "LAF", "AR", "POR", "SAR", "NO DOCS"],
+          "maxLength": 16
+        },
+        "docNumber": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "documents": {
+          "type": "array"
+        },
+        "orderType": {
+          "type": "string",
+          "enum": ["PO", "SO"],
+          "maxLength": 16
+        },
+        "orderNumber": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "items": {
+          "type": "array"
+        },
+        "receivedReleasedBy": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "remarks": {
+          "type": "string",
+          "enum": [
+            "Scheduled",
+            "Delivered",
+            "Done Pull-out/Pick-up",
+            "Done Collection",
+            "Done Countering",
+            "Done Del. c/o 3rd Party",
+            "Done Pick-up c/o Sales/NTI Employee",
+            "Done Pick-up c/o Client",
+            "Delayed",
+            "In Transit"
+          ],
+          "maxLength": 64
+        },
+        "delayedReason": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "delayedResolved": {
+          "type": "boolean"
+        },
+        "resolvedNotes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "resolvedDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "driverTimeIn": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "driverTimeOut": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "staffTimeIn": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "staffTimeOut": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "timeIn": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "timeOut": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "deliveryPictures": {
+          "type": "array"
+        },
+        "uploadedDocuments": {
+          "type": "array"
+        },
+        "kmBattType": {
+          "type": "string",
+          "enum": ["KM", "Batt%"],
+          "maxLength": 16
+        },
+        "kmBattValue": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "kmReading": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "batteryPercent": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "scheduleDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "contactPerson1": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "contactNumber1": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "contactPerson2": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "contactNumber2": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "endorsedDocsTo": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "endorsedDocsDepartment": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "endorsedDocsDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "endorsedDocsChecklist": {
+          "type": "object"
+        },
+        "endorsedCollectionSymbol": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "endorsedCollectionTo": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "endorsedCollectionDepartment": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "endorsedCollectionDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "workspaceId",
+        "assignedDriverId",
+        "assignedDriverName",
+        "assignedStaffId",
+        "assignedStaffName",
+        "companyName",
+        "purposeItemDescription",
+        "docType",
+        "docNumber",
+        "orderType",
+        "orderNumber",
+        "receivedReleasedBy",
+        "remarks",
+        "driverTimeIn",
+        "driverTimeOut",
+        "staffTimeIn",
+        "staffTimeOut",
+        "deliveryPictures",
+        "kmBattType",
+        "kmBattValue",
+        "scheduleDate",
+        "createdAt",
+        "updatedAt",
+        "updatedByUid"
+      ]
+    },
+    "Company": {
+      "title": "Company",
+      "description": "Client/company directory record automatically populated from Scheduled Delivery Routes and managed in the Company Database.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique company record identifier."
+        },
+        "workspaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Shared workspace scope identifier."
+        },
+        "companyName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Company or client name."
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Company delivery address or drop-off hub."
+        },
+        "contactPerson1": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Primary contact person name."
+        },
+        "contactNumber1": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Primary contact phone number."
+        },
+        "contactPerson2": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Secondary contact person name."
+        },
+        "contactNumber2": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Secondary contact phone number."
+        },
+        "createdAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "workspaceId",
+        "companyName",
+        "createdAt",
+        "updatedAt",
+        "updatedByUid"
+      ]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Explicit admin UID assignment document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "RouteMedia": {
+      "title": "RouteMedia",
+      "description": "Individual delivery proof picture or uploaded document item linked to a DeliveryRoute, enabling up to 100 pictures and 100 documents per route.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workspaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "routeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["pic", "doc"],
+          "maxLength": 16
+        },
+        "dataUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 750000
+        },
+        "createdAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "workspaceId",
+        "routeId",
+        "kind",
+        "dataUrl",
+        "createdAt",
+        "updatedByUid"
+      ]
+    }
+  },
+  "firestore": {
+    "/teamMembers/{memberId}": {
+      "schema": {
+        "$ref": "#/entities/TeamMember"
+      },
+      "description": "Collection of logistics team members synced across devices."
+    },
+    "/deliveryRoutes/{routeId}": {
+      "schema": {
+        "$ref": "#/entities/DeliveryRoute"
+      },
+      "description": "Collection of scheduled delivery routes synced across desktop, tablet, and mobile."
+    },
+    "/companies/{companyId}": {
+      "schema": {
+        "$ref": "#/entities/Company"
+      },
+      "description": "Company database synced from scheduled delivery routes across devices."
+    },
+    "/routeMedia/{mediaId}": {
+      "schema": {
+        "$ref": "#/entities/RouteMedia"
+      },
+      "description": "Media attachment storage for delivery proof photos and uploaded route documents (up to 100 photos and 100 documents per route)."
+    },
+    "/admins/{uid}": {
+      "schema": {
+        "$ref": "#/entities/AdminRole"
+      },
+      "description": "Admin role directory keyed by Firebase Auth UID."
+    }
+  }
+}

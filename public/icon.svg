@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NTI Logistics Icon">
+  <defs>
+    <linearGradient id="ntiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#061830" />
+      <stop offset="100%" stop-color="#0f4c86" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#ntiGrad)" />
+  <circle cx="256" cy="256" r="184" fill="#ffffff" />
+  <circle cx="256" cy="256" r="158" fill="none" stroke="url(#ntiGrad)" stroke-width="28" />
+  <path
+    d="M158 310 L232 214 L232 308 L354 202"
+    fill="none"
+    stroke="url(#ntiGrad)"
+    stroke-width="44"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M168 320 L246 226 L246 318 L348 216"
+    fill="none"
+    stroke="#6db1ff"
+    stroke-width="8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

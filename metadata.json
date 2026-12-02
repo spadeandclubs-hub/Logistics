@@ -1,0 +1,6 @@
+{
+  "name": "NTI Logistics Operations & Route Dispatch",
+  "description": "Logistics delivery operations platform featuring executive dashboards, team identity & credential management, driver dispatch scheduling, route tracking, and official PDF manifest exports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

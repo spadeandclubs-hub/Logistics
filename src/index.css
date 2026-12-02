@@ -1,0 +1,422 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian-canvas: #090b10;
+  --color-obsidian-surface: #10141d;
+  --color-obsidian-elevated: #171c28;
+  --color-obsidian-inset: #0c0f16;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #090b10;
+    overscroll-behavior-y: contain;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    color: #f1f5f9;
+    background-color: #090b10;
+    background-image: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(14, 165, 233, 0.06), transparent);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: 0.005em;
+    color-scheme: dark;
+    overscroll-behavior-y: contain;
+  }
+
+  input,
+  select,
+  textarea {
+    color-scheme: dark;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid rgba(56, 189, 248, 0.65);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Refined obsidian scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #090b10;
+}
+::-webkit-scrollbar-thumb {
+  background: #222938;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #333e54;
+}
+
+/* Print styling for crisp PDF and paper printing */
+@media print {
+  @page {
+    size: legal landscape;
+    margin: 6mm;
+  }
+  html,
+  body {
+    background: white !important;
+    background-image: none !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body.printing-manifest #root {
+    display: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+
+/* =========================================================
+   NTI LOGISTICS AUTH PORTAL ANIMATIONS & THEME TOKENS
+   ========================================================= */
+.nti-auth-stage {
+  font-family: 'Sora', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: radial-gradient(circle at 50% 34%, #0c3d70 0%, #08274d 46%, #061830 100%);
+  --nti-card-bg: #ffffff;
+  --nti-card-border: rgba(15, 76, 134, 0.14);
+  --nti-card-shadow: 0 28px 70px -16px rgba(2, 10, 24, 0.65), 0 8px 24px -8px rgba(4, 18, 40, 0.45);
+  --nti-text-primary: #0b1c33;
+  --nti-text-secondary: #516278;
+  --nti-text-muted: #6c7c92;
+  --nti-input-bg: #f7f9fc;
+  --nti-input-border: #d5dfec;
+  --nti-input-hover: #a8bdd8;
+  --nti-input-text: #0b1c33;
+  --nti-input-placeholder: #8b9bb0;
+  --nti-divider: #e4ebf4;
+  --nti-tab-active: #0f4c86;
+  --nti-tab-inactive: #55667d;
+  --nti-meter-track: #e3ebf5;
+  --nti-error-bg: #fff5f5;
+  --nti-error-text: #c92a2a;
+  --nti-error-border: #f03e3e;
+  --nti-info-bg: #eef6ff;
+  --nti-info-text: #0f4c86;
+  --nti-info-border: rgba(15, 76, 134, 0.24);
+  --nti-google-bg: #f7f9fc;
+  --nti-google-hover: #edf2f8;
+  --nti-google-border: #d5dfec;
+  --nti-google-text: #0b1c33;
+}
+
+.nti-auth-stage input,
+.nti-auth-stage select {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  .nti-auth-stage {
+    --nti-card-bg: #0f223d;
+    --nti-card-border: rgba(109, 177, 255, 0.22);
+    --nti-card-shadow: 0 32px 80px -16px rgba(1, 7, 18, 0.85), 0 10px 28px -8px rgba(0, 0, 0, 0.6);
+    --nti-text-primary: #f1f6fd;
+    --nti-text-secondary: #b1c3da;
+    --nti-text-muted: #8ea4c2;
+    --nti-input-bg: #09182c;
+    --nti-input-border: #254167;
+    --nti-input-hover: #3b6398;
+    --nti-input-text: #f3f7fd;
+    --nti-input-placeholder: #6b83a4;
+    --nti-divider: rgba(109, 177, 255, 0.16);
+    --nti-tab-active: #6db1ff;
+    --nti-tab-inactive: #97adc9;
+    --nti-meter-track: #1b3457;
+    --nti-error-bg: rgba(240, 62, 62, 0.14);
+    --nti-error-text: #ff8787;
+    --nti-error-border: #ff6b6b;
+    --nti-info-bg: rgba(109, 177, 255, 0.12);
+    --nti-info-text: #9ecbff;
+    --nti-info-border: rgba(109, 177, 255, 0.28);
+    --nti-google-bg: #09182c;
+    --nti-google-hover: #132a4a;
+    --nti-google-border: #254167;
+    --nti-google-text: #f1f6fd;
+  }
+
+  .nti-auth-stage input,
+  .nti-auth-stage select {
+    color-scheme: dark;
+  }
+}
+
+.nti-route-line {
+  fill: none;
+  stroke: #6db1ff;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  opacity: 0.55;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: ntiRouteDraw 1.05s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+}
+
+.nti-route-1 { animation-delay: 0s; }
+.nti-route-2 { animation-delay: 0.55s; }
+.nti-route-3 { animation-delay: 1.1s; }
+
+@keyframes ntiRouteDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.nti-stop-core {
+  fill: #ffffff;
+  stroke: #6db1ff;
+  stroke-width: 2.2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ntiMarkerPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nti-stop-ping {
+  fill: none;
+  stroke: #6db1ff;
+  stroke-width: 1.8;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ntiMarkerPing 3.2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+.nti-delay-1 { animation-delay: 0.35s; }
+.nti-delay-2 { animation-delay: 0.65s; }
+.nti-delay-3 { animation-delay: 0.9s; }
+.nti-delay-4 { animation-delay: 0.95s; }
+.nti-delay-5 { animation-delay: 1.25s; }
+.nti-delay-6 { animation-delay: 1.5s; }
+.nti-delay-7 { animation-delay: 1.55s; }
+.nti-delay-8 { animation-delay: 1.8s; }
+.nti-delay-9 { animation-delay: 2.05s; }
+
+@keyframes ntiMarkerPop {
+  0% { opacity: 0; transform: scale(0.2); }
+  100% { opacity: 0.95; transform: scale(1); }
+}
+
+@keyframes ntiMarkerPing {
+  0% { opacity: 0; transform: scale(0.75); }
+  15% { opacity: 0.72; }
+  85%, 100% { opacity: 0; transform: scale(3.1); }
+}
+
+.nti-card-shell {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: ntiCardRiseIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 1.75s forwards;
+}
+
+.nti-card-shell.nti-is-shaking {
+  opacity: 1;
+  transform: translateY(0);
+  animation: ntiCardShake 0.44s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes ntiCardRiseIn {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ntiCardShake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-8px); }
+  36% { transform: translateX(7px); }
+  54% { transform: translateX(-5px); }
+  72% { transform: translateX(4px); }
+  88% { transform: translateX(-2px); }
+}
+
+.nti-logo-badge {
+  opacity: 0;
+  transform: scale(0.4) rotate(-180deg);
+  animation: ntiLogoSpinScaleIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 1.95s forwards;
+}
+
+.nti-logo-ring-1 {
+  opacity: 0;
+  transform: scale(0.92);
+  animation: ntiLogoPulse 1.5s cubic-bezier(0.16, 1, 0.3, 1) 2.55s forwards;
+}
+
+.nti-logo-ring-2 {
+  opacity: 0;
+  transform: scale(0.92);
+  animation: ntiLogoPulse 1.65s cubic-bezier(0.16, 1, 0.3, 1) 2.9s forwards;
+}
+
+@keyframes ntiLogoSpinScaleIn {
+  0% { opacity: 0; transform: scale(0.4) rotate(-180deg); }
+  70% { opacity: 1; transform: scale(1.04) rotate(8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes ntiLogoPulse {
+  0% { opacity: 0.78; transform: scale(0.95); }
+  100% { opacity: 0; transform: scale(1.75); }
+}
+
+.nti-panel-enter-right {
+  animation: ntiPanelEnterRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nti-panel-enter-left {
+  animation: ntiPanelEnterLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ntiPanelEnterRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes ntiPanelEnterLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.nti-check-path {
+  stroke-dasharray: 26;
+  stroke-dashoffset: 26;
+  animation: ntiDrawCheck 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ntiDrawCheck {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nti-auth-stage *,
+  .nti-auth-stage *::before,
+  .nti-auth-stage *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .nti-route-line {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .nti-stop-core {
+    opacity: 0.9 !important;
+    transform: scale(1) !important;
+  }
+
+  .nti-stop-ping,
+  .nti-logo-ring-1,
+  .nti-logo-ring-2,
+  .nti-vehicle-group {
+    display: none !important;
+  }
+
+  .nti-card-shell,
+  .nti-logo-badge {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .nti-check-path {
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+/* Official Google Sign-In Material Button Styling */
+.gsi-material-button {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-appearance: none;
+  background-color: #ffffff;
+  background-image: none;
+  border: 1px solid #747775;
+  border-radius: 10px;
+  box-sizing: border-box;
+  color: #1f1f1f;
+  cursor: pointer;
+  font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  height: 44px;
+  letter-spacing: 0.25px;
+  outline: none;
+  overflow: hidden;
+  padding: 0 14px;
+  position: relative;
+  text-align: center;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  vertical-align: middle;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gsi-material-button .gsi-material-button-icon {
+  height: 20px;
+  margin-right: 10px;
+  min-width: 20px;
+  width: 20px;
+}
+
+.gsi-material-button .gsi-material-button-content-wrapper {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  height: 100%;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+}
+
+.gsi-material-button .gsi-material-button-contents {
+  flex-grow: 0;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+}
+
+.gsi-material-button .gsi-material-button-state {
+  transition: opacity 0.2s;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.gsi-material-button:disabled {
+  cursor: default;
+  background-color: #ffffff9e;
+  border-color: #1f1f1f1f;
+}
+
+.gsi-material-button:not(:disabled):hover {
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+  background-color: #f8faff;
+}
+
